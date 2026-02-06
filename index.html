@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>VerduControl | Sistema de Ventas</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body class="bg-app">
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-success shadow-sm">
+  <div class="container-fluid px-4">
+    <span class="navbar-brand fw-bold">
+      🥑 VerduControl
+    </span>
+
+    <span class="text-white-50 small">
+      <i class="fa-regular fa-calendar"></i>
+      <span id="current-date">Hoy</span>
+    </span>
+  </div>
+</nav>
+
+<!-- CONTENIDO -->
+<div class="container py-4">
+
+  <div class="row g-4">
+
+    <!-- NUEVA VENTA -->
+    <div class="col-lg-4">
+      <div class="card shadow-sm h-100">
+        <div class="card-body">
+          <h5 class="card-title mb-3">
+            <i class="fa-solid fa-cash-register text-success"></i>
+            Nueva Venta
+          </h5>
+
+          <form id="sale-form">
+
+            <div class="mb-3">
+              <label class="form-label">Producto</label>
+              <input type="text" id="product" class="form-control" placeholder="Ej: Tomate" required>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Precio del producto</label>
+              <input type="number" id="price" class="form-control" placeholder="Ej: 20000" required>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Pago del cliente</label>
+              <input type="number" id="paid" class="form-control" placeholder="Ej: 50000" required>
+            </div>
+
+            <!-- CAMBIO -->
+            <div class="alert alert-success text-center fw-bold mb-3">
+              Cambio a devolver:
+              <div id="change" class="fs-4">$0</div>
+            </div>
+
+            <button type="submit" class="btn btn-success w-100">
+              <i class="fa-solid fa-check"></i>
+              Registrar venta
+            </button>
+
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- RESUMEN -->
+    <div class="col-lg-8">
+      <div class="row g-4">
+
+        <div class="col-md-6">
+          <div class="card shadow-sm text-center">
+            <div class="card-body">
+              <p class="text-muted mb-1">Total vendido hoy</p>
+              <h3 id="total-sales" class="fw-bold">$0</h3>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="card shadow-sm text-center">
+            <div class="card-body">
+              <p class="text-muted mb-1">Cantidad de ventas</p>
+              <h3 id="sales-count" class="fw-bold">0</h3>
+            </div>
+          </div>
+        </div>
+
+        <!-- TABLA -->
+        <div class="col-12">
+          <div class="card shadow-sm">
+            <div class="card-body">
+              <h5 class="card-title mb-3">
+                <i class="fa-solid fa-list"></i>
+                Ventas registradas
+              </h5>
+
+              <div class="table-responsive">
+                <table class="table table-striped align-middle">
+                  <thead class="table-light">
+                    <tr>
+                      <th>Hora</th>
+                      <th>Producto</th>
+                      <th>Precio</th>
+                      <th>Pago</th>
+                      <th>Cambio</th>
+                    </tr>
+                  </thead>
+                  <tbody id="sales-list">
+                    <!-- JS -->
+                  </tbody>
+                </table>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="text-center text-muted py-3 small">
+  © 2025 · VerduControl · Sistema para verdulerías
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/main.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,183 @@
+/* ===============================
+   VARIABLES DE MARCA
+================================ */
+:root {
+  --green-main: #16a34a;
+  --green-soft: #ecfdf5;
+  --dark: #020617;
+  --gray-soft: #f8fafc;
+  --shadow-soft: 0 10px 30px rgba(0,0,0,.08);
+}
+
+/* ===============================
+   RESET
+================================ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+
+/* ===============================
+   FONDO APP
+================================ */
+body.bg-app {
+  background: linear-gradient(135deg, #b1b1b1, #bdbdbd);
+  color: var(--dark);
+  min-height: 100vh;
+}
+
+/* ===============================
+   NAVBAR
+================================ */
+.navbar {
+  border-bottom: 1px solid rgba(255,255,255,.15);
+}
+
+.navbar-brand {
+  font-size: 1.2rem;
+  letter-spacing: .5px;
+}
+
+/* ===============================
+   CARDS
+================================ */
+.card {
+  border: none;
+  border-radius: 18px;
+  box-shadow: var(--shadow-soft);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 40px rgba(0,0,0,.12);
+}
+
+.card-title {
+  font-weight: 600;
+}
+
+/* ===============================
+   FORMULARIOS
+================================ */
+.form-label {
+  font-size: .85rem;
+  opacity: .75;
+}
+
+.form-control {
+  border-radius: 12px;
+  padding: .7rem .8rem;
+  border: 1px solid #cbd5e1;
+}
+
+.form-control:focus {
+  border-color: var(--green-main);
+  box-shadow: 0 0 0 .2rem rgba(22,163,74,.15);
+}
+
+/* ===============================
+   ALERTA CAMBIO
+================================ */
+.alert-success {
+  background: var(--green-soft);
+  color: var(--green-main);
+  border: none;
+  border-radius: 14px;
+}
+
+#change {
+  letter-spacing: .5px;
+}
+
+/* ===============================
+   BOTONES
+================================ */
+.btn-success {
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  border: none;
+  border-radius: 14px;
+  font-weight: 600;
+  padding: .7rem;
+}
+
+.btn-success:hover {
+  background: linear-gradient(135deg, #06f85f, #09f644);
+}
+
+/* ===============================
+   TARJETAS RESUMEN
+================================ */
+.card .text-muted {
+  font-size: .85rem;
+}
+
+#total-sales,
+#sales-count {
+  color: var(--green-main);
+}
+
+/* ===============================
+   TABLA
+================================ */
+.table {
+  font-size: .9rem;
+}
+
+.table thead {
+  background: var(--gray-soft);
+}
+
+.table th {
+  font-weight: 600;
+  opacity: .7;
+}
+
+.table tbody tr {
+  transition: background .2s ease;
+}
+
+.table tbody tr:hover {
+  background: #f1f5f9;
+}
+
+/* ===============================
+   ANIMACIÓN NUEVA VENTA
+================================ */
+.sale-added {
+  animation: flashGreen .6s ease;
+}
+
+@keyframes flashGreen {
+  from {
+    background-color: var(--green-soft);
+  }
+  to {
+    background-color: transparent;
+  }
+}
+
+/* ===============================
+   FOOTER
+================================ */
+footer {
+  background-color: rgb(25, 135, 84);
+}
+
+
+/* ===============================
+   RESPONSIVE
+================================ */
+
+@media (max-width: 768px) {
+  .navbar-brand {
+    font-size: 1rem;
+  }
+
+  .card {
+    border-radius: 14px;
+  }
+}
