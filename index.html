@@ -4,141 +4,209 @@
   <meta charset="UTF-8">
   <title>VerduControl | Sistema de Ventas</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fraunces:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <link rel="stylesheet" href="css/styles.css">
 </head>
-
-<body class="bg-app">
-
-<!-- NAVBAR -->
-<nav class="navbar navbar-expand-lg navbar-dark bg-success shadow-sm">
-  <div class="container-fluid px-4">
-    <span class="navbar-brand fw-bold">
-      🥑 VerduControl
-    </span>
-
-    <span class="text-white-50 small">
-      <i class="fa-regular fa-calendar"></i>
-      <span id="current-date">Hoy</span>
-    </span>
+ 
+<body>
+ 
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <span class="logo-icon">🥬</span>
+    <div>
+      <span class="logo-name">VerduControl</span>
+      <span class="logo-sub">Panel de ventas</span>
+    </div>
   </div>
-</nav>
-
-<!-- CONTENIDO -->
-<div class="container py-4">
-
-  <div class="row g-4">
-
-    <!-- NUEVA VENTA -->
-    <div class="col-lg-4">
-      <div class="card shadow-sm h-100">
-        <div class="card-body">
-          <h5 class="card-title mb-3">
-            <i class="fa-solid fa-cash-register text-success"></i>
-            Nueva Venta
-          </h5>
-
-          <form id="sale-form">
-
-            <div class="mb-3">
-              <label class="form-label">Producto</label>
-              <input type="text" id="product" class="form-control" placeholder="Ej: Tomate" required>
-            </div>
-
-            <div class="mb-3">
-              <label class="form-label">Precio del producto</label>
-              <input type="number" id="price" class="form-control" placeholder="Ej: 20000" required>
-            </div>
-
-            <div class="mb-3">
-              <label class="form-label">Pago del cliente</label>
-              <input type="number" id="paid" class="form-control" placeholder="Ej: 50000" required>
-            </div>
-
-            <!-- CAMBIO -->
-            <div class="alert alert-success text-center fw-bold mb-3">
-              Cambio a devolver:
-              <div id="change" class="fs-4">$0</div>
-            </div>
-
-            <button type="submit" class="btn btn-success w-100">
-              <i class="fa-solid fa-check"></i>
-              Registrar venta
-            </button>
-
-          </form>
+ 
+  <nav class="sidebar-nav">
+    <a href="#" class="nav-item active" data-section="dashboard">
+      <i class="fa-solid fa-chart-pie"></i>
+      <span>Dashboard</span>
+    </a>
+    <a href="#" class="nav-item" data-section="ventas">
+      <i class="fa-solid fa-cash-register"></i>
+      <span>Nueva venta</span>
+    </a>
+    <a href="#" class="nav-item" data-section="historial">
+      <i class="fa-solid fa-clock-rotate-left"></i>
+      <span>Historial</span>
+    </a>
+  </nav>
+ 
+  <div class="sidebar-footer">
+    <div class="seller-card">
+      <div class="seller-avatar">V</div>
+      <div>
+        <div class="seller-name">Vendedor</div>
+        <div class="seller-status"><span class="dot"></span> Activo</div>
+      </div>
+    </div>
+  </div>
+</aside>
+ 
+<!-- MAIN -->
+<div class="main-wrapper">
+ 
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <button class="sidebar-toggle" id="sidebar-toggle">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+    <div class="topbar-title" id="page-title">Dashboard</div>
+    <div class="topbar-right">
+      <div class="date-pill">
+        <i class="fa-regular fa-calendar"></i>
+        <span id="current-date">Hoy</span>
+      </div>
+      <div class="clock-pill" id="clock">00:00</div>
+    </div>
+  </header>
+ 
+  <!-- CONTENIDO -->
+  <main class="content">
+ 
+    <!-- STAT CARDS -->
+    <div class="stats-grid">
+      <div class="stat-card stat-green">
+        <div class="stat-icon"><i class="fa-solid fa-dollar-sign"></i></div>
+        <div class="stat-info">
+          <span class="stat-label">Total vendido hoy</span>
+          <span class="stat-value" id="total-sales">$0</span>
+        </div>
+      </div>
+      <div class="stat-card stat-blue">
+        <div class="stat-icon"><i class="fa-solid fa-bag-shopping"></i></div>
+        <div class="stat-info">
+          <span class="stat-label">Ventas realizadas</span>
+          <span class="stat-value" id="sales-count">0</span>
+        </div>
+      </div>
+      <div class="stat-card stat-orange">
+        <div class="stat-icon"><i class="fa-solid fa-arrow-trend-up"></i></div>
+        <div class="stat-info">
+          <span class="stat-label">Promedio por venta</span>
+          <span class="stat-value" id="avg-sale">$0</span>
+        </div>
+      </div>
+      <div class="stat-card stat-purple">
+        <div class="stat-icon"><i class="fa-solid fa-coins"></i></div>
+        <div class="stat-info">
+          <span class="stat-label">Mayor venta</span>
+          <span class="stat-value" id="max-sale">$0</span>
         </div>
       </div>
     </div>
-
-    <!-- RESUMEN -->
-    <div class="col-lg-8">
-      <div class="row g-4">
-
-        <div class="col-md-6">
-          <div class="card shadow-sm text-center">
-            <div class="card-body">
-              <p class="text-muted mb-1">Total vendido hoy</p>
-              <h3 id="total-sales" class="fw-bold">$0</h3>
+ 
+    <!-- GRID CENTRAL -->
+    <div class="dashboard-grid">
+ 
+      <!-- FORMULARIO -->
+      <div class="dash-card form-card">
+        <div class="card-header-custom">
+          <i class="fa-solid fa-cash-register"></i>
+          <span>Nueva Venta</span>
+        </div>
+ 
+        <form id="sale-form">
+          <div class="field-group">
+            <label class="field-label">Producto</label>
+            <input type="text" id="product" class="field-input" placeholder="Ej: Tomate chonto" required>
+          </div>
+          <div class="field-group">
+            <label class="field-label">Precio del producto</label>
+            <div class="input-prefix">
+              <span>$</span>
+              <input type="number" id="price" class="field-input" placeholder="20000" required>
             </div>
           </div>
-        </div>
-
-        <div class="col-md-6">
-          <div class="card shadow-sm text-center">
-            <div class="card-body">
-              <p class="text-muted mb-1">Cantidad de ventas</p>
-              <h3 id="sales-count" class="fw-bold">0</h3>
+          <div class="field-group">
+            <label class="field-label">Pago del cliente</label>
+            <div class="input-prefix">
+              <span>$</span>
+              <input type="number" id="paid" class="field-input" placeholder="50000" required>
             </div>
           </div>
-        </div>
-
-        <!-- TABLA -->
-        <div class="col-12">
-          <div class="card shadow-sm">
-            <div class="card-body">
-              <h5 class="card-title mb-3">
-                <i class="fa-solid fa-list"></i>
-                Ventas registradas
-              </h5>
-
-              <div class="table-responsive">
-                <table class="table table-striped align-middle">
-                  <thead class="table-light">
-                    <tr>
-                      <th>Hora</th>
-                      <th>Producto</th>
-                      <th>Precio</th>
-                      <th>Pago</th>
-                      <th>Cambio</th>
-                    </tr>
-                  </thead>
-                  <tbody id="sales-list">
-                    <!-- JS -->
-                  </tbody>
-                </table>
-              </div>
-
-            </div>
+ 
+          <div class="change-display">
+            <span class="change-label">Cambio a devolver</span>
+            <span class="change-amount" id="change">$0</span>
           </div>
+ 
+          <button type="submit" class="btn-register">
+            <i class="fa-solid fa-check"></i>
+            Registrar venta
+          </button>
+        </form>
+      </div>
+ 
+      <!-- GRÁFICA VENTAS POR HORA -->
+      <div class="dash-card chart-card">
+        <div class="card-header-custom">
+          <i class="fa-solid fa-chart-line"></i>
+          <span>Ventas por hora</span>
         </div>
-
+        <div class="chart-wrap">
+          <canvas id="hourChart"></canvas>
+        </div>
+      </div>
+ 
+      <!-- TOP PRODUCTOS -->
+      <div class="dash-card top-card">
+        <div class="card-header-custom">
+          <i class="fa-solid fa-star"></i>
+          <span>Top productos</span>
+        </div>
+        <div id="top-products" class="top-list">
+          <div class="empty-top">Sin ventas aún</div>
+        </div>
+      </div>
+ 
+    </div>
+ 
+    <!-- TABLA DE VENTAS -->
+    <div class="dash-card table-card">
+      <div class="card-header-custom">
+        <div style="display:flex;align-items:center;gap:8px">
+          <i class="fa-solid fa-list"></i>
+          <span>Ventas registradas</span>
+        </div>
+        <span class="badge-count" id="badge-count">0</span>
+      </div>
+      <div class="table-wrap">
+        <table class="sales-table">
+          <thead>
+            <tr>
+              <th>Hora</th>
+              <th>Producto</th>
+              <th>Precio</th>
+              <th>Pago</th>
+              <th>Cambio</th>
+            </tr>
+          </thead>
+          <tbody id="sales-list"></tbody>
+        </table>
+        <div id="empty-table" class="empty-table">
+          <i class="fa-solid fa-basket-shopping"></i>
+          <p>Aún no hay ventas hoy</p>
+        </div>
       </div>
     </div>
-
-  </div>
+ 
+  </main>
 </div>
-
-<!-- FOOTER -->
-<footer class="text-center text-muted py-3 small">
-  © 2025 · VerduControl · Sistema para verdulerías
-</footer>
-
-<!-- Bootstrap JS -->
+ 
+<!-- TOAST NOTIFICACIÓN -->
+<div class="toast-notif" id="toast">
+  <i class="fa-solid fa-check-circle"></i>
+  <span id="toast-msg">Venta registrada</span>
+</div>
+ 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="js/main.js"></script>
-
 </body>
 </html>
